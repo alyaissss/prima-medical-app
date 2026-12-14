@@ -18,6 +18,7 @@ import {
   ChevronUp,
   FileText,
   PhoneCall,
+  Home,
 } from "lucide-react";
 import { SCREENING_STEPS, SAMPLE_PROFILES } from "./formConfig";
 
@@ -287,8 +288,8 @@ export default function App() {
       className="min-h-screen flex flex-col bg-gradient-to-b from-brand-50/70 via-slate-50 to-slate-100"
     >
       {/* Header Navigasi Ringkas & Ramah Mobile */}
-      <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
-        <div className="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
+      <header className="sticky top-0 z-30 px-4 pt-3 sm:pt-4">
+        <div className="max-w-3xl mx-auto h-16 px-4 sm:px-5 flex items-center justify-between bg-white/90 backdrop-blur-md border border-slate-200/80 rounded-2xl shadow-sm">
           <button
             onClick={() => {
               setScreen("welcome");
@@ -296,7 +297,7 @@ export default function App() {
             }}
             className="flex items-center gap-2.5 text-left group focus:outline-none"
           >
-            <div className="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-sm group-hover:bg-brand-700 transition">
+            <div className="brand-mark w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-sm group-hover:bg-brand-700">
               <Stethoscope className="w-5 h-5" />
             </div>
             <div>
@@ -315,8 +316,9 @@ export default function App() {
                 setScreen("welcome");
                 scrollToTop();
               }}
-              className="text-xs sm:text-sm font-medium text-slate-600 hover:text-brand-700 px-3 py-1.5 rounded-lg hover:bg-brand-50 transition"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-brand-700 bg-brand-50 hover:bg-brand-100 border border-brand-100 px-3.5 py-2 rounded-xl shadow-sm hover:shadow transition"
             >
+              <Home className="w-4 h-4" />
               Beranda
             </button>
           )}
@@ -329,7 +331,7 @@ export default function App() {
         {screen === "welcome" && (
           <div className="space-y-6 sm:space-y-8 animate-fadeIn">
             {/* Hero Card */}
-            <section className="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200/80 relative overflow-hidden">
+            <section className="interactive-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200/80 relative overflow-hidden">
               <div className="absolute -right-12 -top-12 w-48 h-48 bg-brand-100/60 rounded-full blur-2xl pointer-events-none" />
               <div className="relative space-y-5">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-800 text-xs sm:text-sm font-semibold">
@@ -351,7 +353,7 @@ export default function App() {
 
                 {/* Info Cepat */}
                 <div className="grid grid-cols-3 gap-2.5 sm:gap-4 pt-1">
-                  <div className="bg-slate-50 rounded-2xl p-3 sm:p-4 border border-slate-100">
+                  <div className="interactive-card bg-slate-50 rounded-2xl p-3 sm:p-4 border border-slate-100">
                     <Clock className="w-5 h-5 text-brand-600 mb-1.5" />
                     <p className="font-bold text-slate-900 text-xs sm:text-sm">
                       ± 2 Menit
@@ -360,7 +362,7 @@ export default function App() {
                       Pengisian cepat
                     </p>
                   </div>
-                  <div className="bg-slate-50 rounded-2xl p-3 sm:p-4 border border-slate-100">
+                  <div className="interactive-card bg-slate-50 rounded-2xl p-3 sm:p-4 border border-slate-100">
                     <FileText className="w-5 h-5 text-brand-600 mb-1.5" />
                     <p className="font-bold text-slate-900 text-xs sm:text-sm">
                       4 Langkah
@@ -369,7 +371,7 @@ export default function App() {
                       Bertahap & jelas
                     </p>
                   </div>
-                  <div className="bg-slate-50 rounded-2xl p-3 sm:p-4 border border-slate-100">
+                  <div className="interactive-card bg-slate-50 rounded-2xl p-3 sm:p-4 border border-slate-100">
                     <ShieldCheck className="w-5 h-5 text-brand-600 mb-1.5" />
                     <p className="font-bold text-slate-900 text-xs sm:text-sm">
                       Hasil Instan
@@ -384,7 +386,7 @@ export default function App() {
                 <div className="pt-2 flex flex-col sm:flex-row gap-3">
                   <button
                     onClick={handleStart}
-                    className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-base px-7 py-4 rounded-2xl shadow-md shadow-brand-600/20 transition"
+                    className="primary-action w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-base px-7 py-4 rounded-2xl shadow-md shadow-brand-600/20"
                   >
                     <span>Ayo Cek Sekarang</span>
                     <ArrowRight className="w-5 h-5" />
@@ -399,7 +401,7 @@ export default function App() {
                 Apa saja yang perlu disiapkan?
               </h2>
               <div className="grid sm:grid-cols-2 gap-3.5 text-sm">
-                <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50">
+                <div className="interactive-card flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50">
                   <div className="w-8 h-8 rounded-xl bg-brand-100 text-brand-700 font-bold flex items-center justify-center shrink-0">
                     1
                   </div>
@@ -414,7 +416,7 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50">
+                <div className="interactive-card flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50">
                   <div className="w-8 h-8 rounded-xl bg-brand-100 text-brand-700 font-bold flex items-center justify-center shrink-0">
                     2
                   </div>
@@ -446,9 +448,9 @@ export default function App() {
 
         {/* ==================== HALAMAN FORM INTERAKTIF (STEPPER) ==================== */}
         {screen === "form" && (
-          <div className="space-y-5">
+          <div className="space-y-5 animate-fadeIn">
             {/* Progress Bar & Step Indicator */}
-            <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3">
+            <div className="interactive-card bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3">
               <div className="flex items-center justify-between text-xs sm:text-sm">
                 <span className="font-bold text-brand-700">
                   Langkah {currentStep + 1} dari {SCREENING_STEPS.length}
@@ -460,7 +462,7 @@ export default function App() {
 
               <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-brand-600 rounded-full transition-all duration-300"
+                  className="progress-fill h-full rounded-full"
                   style={{ width: `${progressPercent}%` }}
                 />
               </div>
@@ -496,7 +498,7 @@ export default function App() {
             </div>
 
             {/* Banner Contoh Pengisian Cepat (Membantu user awam mencoba) */}
-            <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="interactive-card bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="text-xs sm:text-sm text-slate-600">
                 <span className="font-semibold text-slate-800">
                   Belum pegang kertas hasil lab?
@@ -507,14 +509,14 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => applySample("sehat")}
-                  className="flex-1 sm:flex-initial text-xs font-semibold px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition"
+                  className="sample-button flex-1 sm:flex-initial text-xs font-semibold px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100"
                 >
                   Contoh Sehat
                 </button>
                 <button
                   type="button"
                   onClick={() => applySample("perhatian")}
-                  className="flex-1 sm:flex-initial text-xs font-semibold px-3 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition"
+                  className="sample-button flex-1 sm:flex-initial text-xs font-semibold px-3 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100"
                 >
                   Contoh Perlu Kontrol
                 </button>
@@ -526,7 +528,7 @@ export default function App() {
               const step = SCREENING_STEPS[currentStep];
               const IconComponent = STEP_ICONS[step.icon] || Activity;
               return (
-                <section className="bg-white rounded-3xl p-5 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
+                <section className="interactive-card bg-white rounded-3xl p-5 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
                   <div className="flex items-start gap-3.5 border-b border-slate-100 pb-4">
                     <div className="w-11 h-11 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
                       <IconComponent className="w-6 h-6" />
@@ -587,7 +589,7 @@ export default function App() {
                               onChange={(e) =>
                                 handleChange(field.key, e.target.value)
                               }
-                              className={`w-full rounded-2xl border px-4 py-3.5 pr-24 text-base font-semibold text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:ring-2 transition ${
+                              className={`field-control w-full rounded-2xl border px-4 py-3.5 pr-24 text-base font-semibold text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
                                 hasError
                                   ? "border-rose-400 bg-rose-50/40 focus:ring-rose-500/20"
                                   : "border-slate-300 bg-slate-50/50 focus:bg-white focus:border-brand-600 focus:ring-brand-600/20"
@@ -637,7 +639,7 @@ export default function App() {
                       type="button"
                       disabled={loading}
                       onClick={handleNextStep}
-                      className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 disabled:opacity-60 text-white font-bold text-sm sm:text-base shadow-md shadow-brand-600/20 transition"
+                      className="primary-action flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 disabled:opacity-60 text-white font-bold text-sm sm:text-base shadow-md shadow-brand-600/20"
                     >
                       <span>
                         {loading
@@ -657,7 +659,7 @@ export default function App() {
 
         {/* ==================== HALAMAN HASIL PEMERIKSAAN (RESULT) ==================== */}
         {screen === "result" && result && (
-          <div className="space-y-6">
+          <div className="space-y-6 animate-fadeIn">
             {(() => {
               const style =
                 STATUS_STYLES[result.status] || STATUS_STYLES.Normal;
@@ -699,7 +701,7 @@ export default function App() {
                   </section>
 
                   {/* Kartu Saran Langkah Selanjutnya */}
-                  <section className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-4">
+                  <section className="interactive-card bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-4">
                     <h2 className="text-base sm:text-lg font-bold text-slate-900">
                       Saran Langkah Perawatan untuk Kamu
                     </h2>
@@ -815,7 +817,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm sm:text-base shadow-md shadow-brand-600/20 transition"
+                      className="primary-action flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm sm:text-base shadow-md shadow-brand-600/20"
                     >
                       <RotateCcw className="w-4 h-4" />
                       <span>Cek Data Lainnya</span>

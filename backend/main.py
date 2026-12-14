@@ -210,6 +210,54 @@ def _extract_estimator_and_features(artifact: Any):
     return estimator, feature_cols
 
 
+def _validate_model_features(
+    estimator: Any, feature_cols: List[str]
+) -> List[str]:
+    expected_features = set(TOP_15_FEATURES)
+    if (
+        len(feature_cols) != len(TOP_15_FEATURES)
+        or set(feature_cols) != expected_features
+    ):
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "File model tidak cocok dengan 15 fitur pemeriksaan yang aktif. "
+                "Gunakan model yang dilatih dengan fitur pemeriksaan terbaru."
+            ),
+        )
+
+    model_features = getattr(estimator, "feature_names_in_", None)
+    if model_features is not None:
+        model_features = [str(feature) for feature in model_features]
+        if (
+            len(model_features) != len(TOP_15_FEATURES)
+            or set(model_features) != expected_features
+        ):
+            raise HTTPException(
+                status_code=503,
+                detail=(
+                    "Fitur pada file model berbeda dari formulir pemeriksaan. "
+                    "Gunakan model yang dilatih dengan 15 fitur pemeriksaan terbaru."
+                ),
+            )
+        feature_cols = model_features
+
+    model_feature_count = getattr(estimator, "n_features_in_", None)
+    if (
+        model_feature_count is not None
+        and model_feature_count != len(TOP_15_FEATURES)
+    ):
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "Jumlah fitur pada file model tidak cocok dengan formulir pemeriksaan. "
+                "Gunakan model yang dilatih dengan 15 fitur pemeriksaan terbaru."
+            ),
+        )
+
+    return feature_cols
+
+
 @app.get("/")
 def health_check():
     estimator, _ = _extract_estimator_and_features(model_artifact)
@@ -232,6 +280,7 @@ def predict_ckd(data: ScreeningInput):
                 "(.joblib/.pkl/.pth) tersedia."
             ),
         )
+    feature_cols = _validate_model_features(estimator, feature_cols)
 
     top15_values = {
         "Blood urea (mg/dl)": data.blood_urea,
@@ -251,16 +300,9 @@ def predict_ckd(data: ScreeningInput):
         "White blood cell count (cells/cumm)": data.wbc_count,
     }
 
-    full_row: Dict[str, Any] = {}
-    for col in feature_cols:
-        if col in top15_values:
-            full_row[col] = top15_values[col]
-        elif col == "Age":
-            full_row[col] = 45
-        elif col == "Gender":
-            full_row[col] = "Male"
-        else:
-            full_row[col] = 0
+    full_row: Dict[str, Any] = {
+        col: top15_values[col] for col in feature_cols
+    }
 
     df_input = pd.DataFrame([full_row], columns=feature_cols)
 
@@ -268,21 +310,35 @@ def predict_ckd(data: ScreeningInput):
         raw_pred = estimator.predict(df_input)[0]
         mapped_label = LABEL_MAPPING.get(str(raw_pred), str(raw_pred))
         if mapped_label not in FOUR_CLASSES:
-            mapped_label = "Normal"
+            raise HTTPException(
+                status_code=503,
+                detail=(
+                    "Model menghasilkan kategori yang tidak dikenali. "
+                    "Hasil pemeriksaan tidak dapat ditampilkan."
+                ),
+            )
 
-        probabilities = {k: 0.0 for k in FOUR_CLASSES}
+        probabilities = None
         if hasattr(estimator, "predict_proba"):
             probs = estimator.predict_proba(df_input)[0]
             classes = [
                 LABEL_MAPPING.get(str(c), str(c)) for c in estimator.classes_
             ]
+            if any(cls_name not in FOUR_CLASSES for cls_name in classes):
+                raise HTTPException(
+                    status_code=503,
+                    detail=(
+                        "Kategori pada file model tidak sesuai dengan "
+                        "kategori hasil pemeriksaan yang aktif."
+                    ),
+                )
+            probabilities = {k: 0.0 for k in FOUR_CLASSES}
             for cls_name, p in zip(classes, probs):
-                if cls_name in probabilities:
-                    probabilities[cls_name] = round(
-                        probabilities[cls_name] + float(p) * 100.0, 1
-                    )
+                probabilities[cls_name] = round(
+                    probabilities[cls_name] + float(p) * 100.0, 1
+                )
 
-        rec = RECOMMENDATIONS.get(mapped_label, RECOMMENDATIONS["Normal"])
+        rec = RECOMMENDATIONS[mapped_label]
 
         return {
             "status": mapped_label,
@@ -292,6 +348,8 @@ def predict_ckd(data: ScreeningInput):
             "urgency": rec["urgency"],
             "probabilities": probabilities,
         }
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(
             status_code=500,
