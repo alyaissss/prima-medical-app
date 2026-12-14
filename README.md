@@ -16,10 +16,10 @@ Proyek ini merupakan implementasi sistem skrining awal tingkat risiko Penyakit G
 - **Pembagian Data:** _Stratified Split_ **70% Train (14.376) : 10% Validation (2.054) : 20% Test (4.108)** dengan alur pencegahan _data leakage_.
 - **Algoritma Terpilih:** **Random Forest Classifier**, dibandingkan dengan **Decision Tree Classifier** sebagai _baseline_.
 - **4 Kategori Klasifikasi Risiko:**
-  1. **Normal** (asal: `No_Disease`)
-  2. **Risiko Rendah** (asal: `Low_Risk`)
-  3. **Risiko Menengah** (asal: `Moderate_Risk`)
-  4. **Risiko Tinggi** (gabungan: `High_Risk` dan `Severe_Disease`)
+  1. **Normal**
+  2. **Risiko Rendah**
+  3. **Risiko Menengah**
+  4. **Risiko Tinggi**
 
 ## Arsitektur & Struktur Proyek
 
