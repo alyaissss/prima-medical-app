@@ -20,26 +20,7 @@ Proyek ini merupakan implementasi sistem skrining awal tingkat risiko Penyakit G
   2. **Risiko Rendah**
   3. **Risiko Menengah**
   4. **Risiko Tinggi**
-
-## Arsitektur & Struktur Proyek
-
-```text
-prima-medical-app/
-├── backend/
-│   ├── main.py
-│   ├── requirements.txt
-│   └── model/
-│       ├── klasifikasi_risiko_ginjal_kronis.joblib
-│       └── README_MODEL.txt
-├── frontend/
-│   ├── package.json
-│   └── src/
-│       ├── App.jsx
-│       ├── formConfig.js
-│       ├── index.css
-│       └── main.jsx
-└── README.md
-```
+     
 
 ## Cara Menjalankan Aplikasi
 
